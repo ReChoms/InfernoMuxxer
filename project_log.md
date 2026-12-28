@@ -1,5 +1,19 @@
 # Project Log - infernoMuxxer
 
+## 2026-12-28
+
+### Progress
+- Reviewed, corrected, and finalized section **3.1.1 (`[1]` Public Edge Listener)** in `project_architecture.md`:
+  - **Technical & conceptual fixes:** Clarified TLS identity proof (certificate + private-key `CertificateVerify` signature), TCP as a byte stream with flow control (`rwnd`) and congestion control (`cwnd`), ALPN handshake negotiation (`h2` vs. `http/1.1`), and `AEAD` tamper-detection tags.
+  - **Readability & formatting:** Paired beginner-friendly explanations with exact technical terms (`ECDHE`, `AES-GCM` / `ChaCha20-Poly1305`, `AEAD`), wrapped the HTTP request example in a fenced code block, and fixed typos.
+  - **Guardrails:** Added HTTP header read timeout (Slowloris protection) and per-stream `RST_STREAM` cancellation for HTTP/2 alongside HTTP/1.1 TCP disconnect detection.
+  - **Decisions & review:** Added `Engineering Questions & Decisions (3.1.1)` and `Self-Check Questions (3.1.1)` with collapsible answers.
+  - **Wiring & diagrams:** Updated `public_edge_listener.cpp`/`.hpp` connections with diagram IDs (`<-> Client`, `-> [2] auth_tier_lookup.hpp`, `-> [11] metrics_store.hpp`, `<- config`) and synced the v1, v2, and v3 Mermaid overview diagrams (`Client <--> Edge` and `Edge -.-> Metrics`).
+
+### Next Steps
+- Design and document **3.1.2 (`[2]` Authentication & Tier Lookup)** (`auth_tier_lookup.cpp` / `auth_tier_lookup.hpp`), choosing between in-memory SHA-256 API key lookup, JWT verification, or hybrid.
+- Continue through the remaining Public Data Plane API layers (`Edge Validation & Tracing`, `Endpoint & Protocol Layer`, `Response & Error Contract`).
+
 ## 2026-12-13
 
 ### Progress
