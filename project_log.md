@@ -1,5 +1,21 @@
 # Project Log - infernoMuxxer
 
+## 2026-12-28 (Session 2)
+
+### Progress
+- Documented **v4 Architecture: Global Edge PoPs (Programmable Edge)** in `project_architecture.md` (pushing TLS, WAF/DDoS, and stateless/edge-cached auth out to global PoPs while keeping GPU queuing, KV-cache routing, and batching in the regional VPC; noting v1 is still built first).
+- Drafted and refined **3.1.2 (`[2]` Authentication & Tier Lookup)** (`auth_tier_lookup.cpp` / `auth_tier_lookup.hpp`) in `project_architecture.md`:
+  - **3.1.2.1 (`Why Authenticate at the Edge?`):** Added early `401`/`403` rejection, tier-aware traffic control, tenant attribution, and backend GPU decoupling inside the private VPC.
+  - **3.1.2.2 (`Where Auth Can Live`):** Added a comparison table (hot-path latency, pros, cons/tradeoffs, and when to use) for In-Process at Edge, Per-Backend GPU Auth, Sidecar Proxy (Service Mesh / mTLS), and External Auth Service (`ext_authz`).
+  - **3.1.2.3 (`API Keys vs. JWTs`):** Added a comparison table, the GitHub PAT vs. boarding-pass mental model, and Salt vs. Pepper (`HMAC-SHA256(pepper, api_key)` with runtime `IMX_KEY_PEPPER` stored outside the DB). **Decided Option A** (in-memory `HMAC-SHA256` API keys behind an `AuthProvider` interface) for v1.
+  - **3.1.2.4 (`Priority Tiers & Caller Metadata`):** Renamed from `Tier & Metadata Resolution` and added the 3-model comparison table (`Workload-Based`, `Plan-Based`, `Separated`).
+  - Added directional wiring (`<- [1]`, `-> [3]`, `-> [11]`, `<- [10] / config`, and v2 `-> [v2-C]`), `Open Questions & Evaluation (3.1.2)`, `Engineering Questions & Decisions (3.1.2)`, and `Self-Check Questions (3.1.2)`.
+
+### Next Steps
+- **3.1.2.4 (`Priority Tiers & Caller Metadata`):** Evaluate and decide between `Workload-Based`, `Plan-Based`, and `Separated (tier + priority)` for `AuthContext`, and finalize **3.1.2**.
+- Design and document **3.1.3 (`[3]` Edge Validation & Tracing)** (`edge_validation_tracing.cpp` / `edge_validation_tracing.hpp`).
+- Continue through **3.1.4 (`[4]` Endpoint & Protocol Layer)** and **3.1.5 (`[5]` Response & Error Contract)**.
+
 ## 2026-12-28
 
 ### Progress
